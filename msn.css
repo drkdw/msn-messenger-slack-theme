@@ -1,0 +1,284 @@
+/* The MSN Slack theme: Slack in the look of MSN Messenger 7.5 (2005).
+   1. The --msn-* variables below hold the colors and the buddy icons of the theme.
+   2. Slack takes its own colors from --dt_color-* variables. They are replaced next, which recolors most of the app.
+   3. The rest styles one part of the window at a time. The class names (.p-..., .c-...) and data-qa names are Slack's
+      own and can change in a Slack update. */
+body {
+  --msn-navy: #00106b;
+  --msn-blue: #1f5fbf;
+  --msn-frame: #4b69a5;
+  --msn-line: #a9b9de;
+  --msn-sky: #dbe4f5;
+  --msn-mist: #eff3ff;
+  --msn-hover: #1f5fbf14;
+  --msn-pressed: #1f5fbf2e;
+  --msn-title: linear-gradient(180deg, #2a92ff 0%, #005eee 8%, #0055e6 25%, #0058f0 60%, #0169ff 88%, #0042ce 100%);
+  --msn-header: linear-gradient(180deg, #d5e1f9 0%, #fff 12%, #f7f7ff 45%, #dde6f8 100%);
+  --msn-glass: linear-gradient(180deg, #fff 0%, #edf6ff 40%, #dde5fa 70%, #cddbf6 100%);
+  --msn-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23b5efc4'/%3E%3Cstop offset='.5' stop-color='%233f9f85'/%3E%3Cstop offset='1' stop-color='%231f55b0'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23fffef2'/%3E%3Cstop offset='.55' stop-color='%23e0ddb4'/%3E%3Cstop offset='1' stop-color='%235f8fd0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23c)' stroke='%2346587a' stroke-width='.5'%3E%3Cpath d='M1.5 15c0-3.6 1.8-6 5-6s5 2.4 5 6z'/%3E%3Ccircle cx='6.5' cy='5.5' r='3'/%3E%3C/g%3E%3Cg fill='url(%23g)' stroke='%230c4a3c' stroke-width='.5'%3E%3Cpath d='M6.5 17c0-4.6 2.2-7.5 6.300-7.5s6.300 2.9 6.300 7.5z'/%3E%3Ccircle cx='12.8' cy='5' r='3.9'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='.6'%3E%3Cpath d='M5 13.5C2.5 13.5.5 11.8.8 10.300 1.2 8.700 4.8 10 5 13.5z' fill='%2336c5f0'/%3E%3Cpath d='M5 13.5C4.8 10.5 7 8 8.700 8.700 10.300 9.5 8.5 13 5 13.5z' fill='%23e01e5a'/%3E%3Cpath d='M5 13.5c.3 2-.6 4-2 3.8-1.6-.3-.8-3 2-3.8z' fill='%232eb67d'/%3E%3Cpath d='M5 13.5c2 0 3.8 1.2 3.300 2.5-.6 1.4-3 .5-3.300-2.5z' fill='%23ecb22e'/%3E%3C/g%3E%3C/svg%3E");
+  --msn-buddy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a5e6c4'/%3E%3Cstop offset='1' stop-color='%231f8a6e'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a5e6c4'/%3E%3Cstop offset='1' stop-color='%231f55b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%2317614f'%3E%3Cpath d='M2.5 15c0-4 2-6.5 5.5-6.5s5.5 2.5 5.5 6.5z' fill='url(%23b)'/%3E%3Ccircle cx='8' cy='4.5' r='3.5' fill='url(%23h)'/%3E%3C/g%3E%3C/svg%3E");
+  --msn-buddy-offline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23fbc3a8'/%3E%3Cstop offset='1' stop-color='%23c8442a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%239a2f1b'%3E%3Cpath d='M2.5 15c0-4 2-6.5 5.5-6.5s5.5 2.5 5.5 6.5z' fill='url(%23b)'/%3E%3Ccircle cx='8' cy='4.5' r='3.5' fill='url(%23b)'/%3E%3C/g%3E%3C/svg%3E");
+  --msn-stop-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='12' cy='12' r='3.5' fill='%23c8102e'/%3E%3Cpath d='M10 12h4' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E");
+  --msn-group: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a5e6c4'/%3E%3Cstop offset='1' stop-color='%231f8a6e'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a5e6c4'/%3E%3Cstop offset='1' stop-color='%231f55b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23h)' stroke='%2317614f'%3E%3Cpath d='M6.5 13c0-3 1.5-5 4.5-5s4.5 2 4.5 5z'/%3E%3Ccircle cx='11' cy='4.5' r='2.5'/%3E%3C/g%3E%3Cg stroke='%2317614f'%3E%3Cpath d='M.5 15c0-3 1.5-5 4.5-5s4.5 2 4.5 5z' fill='url(%23b)'/%3E%3Ccircle cx='5' cy='6.5' r='2.5' fill='url(%23h)'/%3E%3C/g%3E%3C/svg%3E");
+  --msn-nudge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cdefs%3E%3CradialGradient id='f' cx='.4' cy='.3' r='.75'%3E%3Cstop stop-color='%23fff7b0'/%3E%3Cstop offset='.55' stop-color='%23ffd42e'/%3E%3Cstop offset='1' stop-color='%23f0a010'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='9' r='6.5' fill='url(%23f)' stroke='%23a86a00' stroke-width='.8'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M8.2 6.3l2-.9M15.8 6.3l-2-.9M9 12.6q1-1.4 2 0t2 0 2 0' stroke='%235a3500'/%3E%3Cpath d='M4 5q-1.6 4 0 8M1.6 3.5q-2 5.5 0 11M20 5q1.6 4 0 8M22.4 3.5q2 5.5 0 11' stroke='%233f7fd0' stroke-width='1.2'/%3E%3C/g%3E%3Cpath d='M10 7.3v1.6M14 7.3v1.6' stroke='%233a2200' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Slack repeats its own colors on every element with an sk-client-theme class, so replace them there too. */
+body, .p-client_container, .p-ia4_client_container, .p-ia4_client, [class*="sk-client-theme"] {
+  --dt_color-base-pry: #fff !important;
+  --dt_color-base-sec: var(--msn-mist) !important;
+  --dt_color-base-ter: #d3ddf2 !important;
+  --dt_color-base-hgl-1: #e7edff !important;
+  --dt_color-base-hgl-2: #e6f5df !important;
+  --dt_color-base-hgl-3: #fff6d6 !important;
+  --dt_color-base-imp: #fde8ea !important;
+  --dt_color-base-inv-pry: #1b3f8b !important;
+  --dt_color-base-inv-hgl-1: var(--msn-blue) !important;
+  --dt_color-base-pry-hover: var(--msn-hover) !important;
+  --dt_color-base-pry-pressed: var(--msn-pressed) !important;
+  --dt_color-base-sec-hover: var(--msn-hover) !important;
+  --dt_color-base-sec-pressed: var(--msn-pressed) !important;
+  --dt_color-surf-pry: #1f5fbf0f !important;
+  --dt_color-surf-sec: #1f5fbf33 !important;
+  --dt_color-surf-hgl-1: #d5e1f9 !important;
+  --dt_color-content-pry: #1a1a1a !important;
+  --dt_color-content-sec: #505050 !important;
+  --dt_color-content-ter: #5c5c5c !important;
+  --dt_color-content-hgl-1: #0b55c4 !important;
+  --dt_color-content-hgl-2: #2a7a12 !important;
+  --dt_color-content-hgl-3: #7a5600 !important;
+  --dt_color-content-imp: #b3152f !important;
+  --dt_color-content-inv-pry: #fff !important;
+  --dt_color-content-inv-sec: #e7edff !important;
+  --dt_color-otl-pry: var(--msn-frame) !important;
+  --dt_color-otl-sec: var(--msn-line) !important;
+  --dt_color-otl-ter: #d0d9ef !important;
+  --dt_color-otl-hgl-1: var(--msn-blue) !important;
+
+  --dt_color-theme-base-pry: #fff !important;
+  --dt_color-theme-base-inv-pry: #c6d3f0 !important;
+  --dt_color-theme-base-inv-sec: var(--msn-sky) !important;
+  --dt_color-theme-surf-pry: #fffc !important;
+  --dt_color-theme-surf-inv-pry: #fffc !important;
+  --dt_color-theme-surf-inv-sec: #fff !important;
+  --dt_color-theme-surf-inv-ter: var(--msn-hover) !important;
+  --dt_color-theme-surf-inv-sec-hover: var(--msn-hover) !important;
+  --dt_color-theme-surf-inv-sec-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-surf-inv-pry-hover: var(--msn-hover) !important;
+  --dt_color-theme-surf-inv-pry-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-content-pry: var(--msn-navy) !important;
+  --dt_color-theme-content-sec: #2a4a86 !important;
+  --dt_color-theme-content-ter: var(--msn-navy) !important;
+  --dt_color-theme-content-inv-pry: #000 !important;
+  --dt_color-theme-content-inv-sec: #1a1a1a !important;
+  --dt_color-theme-content-inv-ter: #505a70 !important;
+  --dt_color-theme-otl-pry: var(--msn-line) !important;
+  --dt_color-theme-otl-inv-pry: var(--msn-line) !important;
+  --dt_color-theme-base-hgl-1: #d0dcf7 !important;
+  --dt_color-theme-content-hgl-1: var(--msn-navy) !important;
+  --dt_color-theme-base-imp: #c2410c !important;
+  --dt_color-theme-content-imp: #fff !important;
+
+  /* Without these, the theme somebody chose in Slack under Preferences > Appearance shines through. */
+  --dt_color-theme-base-sec: #d0dcf7 !important;
+  --dt_color-theme-base-inv-hgl-1: var(--msn-blue) !important;
+  --dt_color-theme-base-inv-hgl-2: #1f8a6e !important;
+  --dt_color-theme-base-inv-imp: #c2410c !important;
+  --dt_color-theme-content-inv-imp: #fff !important;
+  --dt_color-theme-content-inv-imp-sec: var(--msn-navy) !important;
+  --dt_color-theme-otl-hgl-1: var(--msn-blue) !important;
+  --dt_color-theme-surf-sec: var(--msn-hover) !important;
+  --dt_color-theme-base-pry-hover: var(--msn-hover) !important;
+  --dt_color-theme-base-hgl-1-hover: var(--msn-hover) !important;
+  --dt_color-theme-base-imp-hover: var(--msn-hover) !important;
+  --dt_color-theme-base-inv-pry-hover: var(--msn-hover) !important;
+  --dt_color-theme-base-inv-sec-hover: var(--msn-hover) !important;
+  --dt_color-theme-base-inv-hgl-1-hover: var(--msn-hover) !important;
+  --dt_color-theme-surf-pry-hover: var(--msn-hover) !important;
+  --dt_color-theme-surf-inv-ter-hover: var(--msn-hover) !important;
+  --dt_color-theme-base-inv-pry-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-base-inv-sec-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-base-inv-hgl-1-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-surf-pry-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-surf-sec-pressed: var(--msn-pressed) !important;
+  --dt_color-theme-surf-ter-pressed: var(--msn-pressed) !important;
+}
+
+body, button, input, textarea, .c-texty_input_unstyled, .ql-editor { font-family: Tahoma, Verdana, sans-serif; }
+
+/* Title bar */
+.p-theme_background { background: linear-gradient(180deg, var(--msn-sky), #c6d3f0) !important; }
+.p-ia4_top_nav {
+  --dt_color-theme-content-pry: #fff !important;
+  --dt_color-theme-content-sec: #fff !important;
+  background: var(--msn-title);
+  color: #fff;
+}
+.p-ia4_top_nav__left_container--start::before {
+  anchor-name: --msn-title;
+  content: "MSN Slack" / "";
+  margin-inline-start: 8px;
+  padding-inline-start: 28px;
+  background: var(--msn-logo) left center / 20px no-repeat;
+  font: 700 13px/28px "Trebuchet MS", Tahoma, sans-serif;
+  white-space: nowrap;
+  text-shadow: 1px 1px 1px #0a2a6b;
+}
+.p-top_nav__search__container { background: #fff !important; border: 1px solid #0846b0; border-radius: 4px; }
+.p-top_nav__search, .p-top_nav__search__text, .p-top_nav__search__icon { color: #34507f !important; }
+
+.p-ia4_top_nav :is(.p-ia4_history_buttons__button, .p-ia4_history_menu_button__button, .p-top_nav__help) { color: #fff !important; }
+
+/* Left tabs */
+.p-tab_rail { background: linear-gradient(90deg, #ecf1ff, #cfdaf3); }
+.p-tab_rail__button--active .p-tab_rail__button__icon,
+.p-tab_rail__button--active .p-tab_rail__button--home {
+  background: var(--msn-glass) !important;
+  border: 1px solid var(--msn-frame);
+  border-radius: 4px;
+}
+
+[data-qa="tab_rail_home_button"] svg { color: #2a7a12; }
+[data-qa="tab_rail_dms_button"] svg { color: #c2410c; }
+[data-qa="tab_rail_activity_button"] svg { color: #8a5a00; }
+[data-qa="tab_rail_files_button"] svg { color: var(--msn-blue); }
+[data-qa="tab_rail_later_button"] svg { color: #7b3fb5; }
+[data-qa="tab_rail_platform_button"] svg { color: #0b7285; }
+
+/* Contact list */
+.p-view_contents--sidebar { background: linear-gradient(180deg, #fff 60%, var(--msn-sky)) !important; }
+.p-ia4_sidebar_header { background: var(--msn-header); border-block-end: 1px solid var(--msn-line); }
+.p-channel_sidebar__section_heading, .p-channel_sidebar__section_heading span { color: var(--msn-navy) !important; font-weight: 700 !important; }
+.p-channel_sidebar__channel, .p-channel_sidebar__link { border-radius: 4px; }
+.p-channel_sidebar__channel--selected {
+  background: #f2f5fc !important;
+  box-shadow: inset 0 0 0 1px #8395c5;
+}
+
+/* Buddies as in MSN Messenger 7: green = online, with stop sign = online but do not disturb,
+   red = away or offline.
+   Slack reports idle and offline as the same "away", so MSN's separate "away" buddy with a clock is left out. */
+.p-channel_sidebar__user_avatar:has(.c-presence) {
+  background: var(--msn-buddy-offline) center / 16px no-repeat;
+  > * { opacity: 0; }
+  &:has(.c-presence--active) { background-image: var(--msn-buddy); }
+  &:has(.c-presence--active [data-qa-presence-dnd="true"]) { background-image: var(--msn-stop-sign), var(--msn-buddy); }
+}
+[data-qa-channel-sidebar-channel-type="channel"] > .p-channel_sidebar__channel_icon_prefix {
+  background: var(--msn-group) center / 16px no-repeat;
+  > svg { opacity: 0; }
+}
+
+/* Conversation */
+.p-view_header { background: var(--msn-header) !important; }
+.p-view_header__actions { background: none !important; }
+.c-message_kit__sender [data-qa="message_sender_name"] { color: #5c5c5c !important; font-weight: 400; }
+.c-message_kit__sender [data-qa="message_sender_name"]::after { content: " says:" / ""; }
+.c-message_kit__avatar { border-radius: 4px; box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--msn-frame); }
+.c-message_list__day_divider__label__pill { background: var(--msn-mist) !important; border-radius: 4px; }
+
+:is(.p-rich_text_block, .p-activity_details) .c-link:not(.c-member_slug) { color: #00e !important; text-decoration: underline; }
+/* Slack puts a colored box around some links */
+.p-rich_text_slug:has(.c-link) { background: none !important; }
+
+/* Message box */
+.c-wysiwyg_container { background: #fff !important; border: 1px solid var(--msn-frame) !important; border-radius: 8px; }
+.c-wysiwyg_container__footer { background: var(--msn-glass); border-block-start: 1px solid var(--msn-line); border-radius: 0 0 8px 8px; }
+
+/* Send button with a label, like the original */
+.c-wysiwyg_container__suffix { width: auto !important; }
+.c-wysiwyg_container__button--send {
+  width: 64px !important;
+  background: var(--msn-glass) !important;
+  border: 1px solid var(--msn-frame);
+  border-radius: 4px !important;
+  color: var(--msn-navy) !important;
+  > svg { display: none; }
+  &::after { content: "Send" / ""; font: 700 13px/1 Tahoma, sans-serif; }
+  &:hover:not(.c-button--disabled) { filter: brightness(1.05); border-color: var(--msn-navy); }
+  &.c-button--disabled { color: #5c5c5c !important; }
+}
+
+/* Nudge button, made by messages.js. As in MSN it stands with the formatting buttons, away from Send.
+   It is greyed out while there is text in the message box. */
+.p-message_pane_input [data-qa="texty_composer_button"] { anchor-name: --msn-toolbar-end; }
+.msn-nudge {
+  position: fixed;
+  z-index: 2;
+  position-anchor: --msn-toolbar-end;
+  top: anchor(top, -200px);
+  left: anchor(right, 0);
+  width: 28px;
+  height: 28px;
+  margin-inline-start: 4px;
+  padding: 0;
+  background: var(--msn-nudge) center / 24px no-repeat;
+  border: 0;
+  border-radius: 4px;
+  &:hover:not(:disabled) { background-color: var(--msn-hover); }
+  &:active:not(:disabled) { background-color: var(--msn-pressed); }
+  &:focus-visible { outline: 2px solid var(--msn-blue); }
+  &:disabled, body:has(.p-message_pane_input .ql-editor:not(.ql-blank)) & { opacity: 0.4; pointer-events: none; }
+}
+
+/* Options, made by settings.js: a button over the title with a small arrow, and the window it opens.
+   That window has the layout of the Options window of MSN Messenger 7, in the colors of its conversation window. */
+.msn-settings-button {
+  position: fixed;
+  z-index: 2;
+  position-anchor: --msn-title;
+  top: anchor(top, -200px);
+  left: anchor(left, 0);
+  width: calc(anchor-size(width, 0px) + 20px);
+  height: anchor-size(height, 0px);
+  padding: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.75l3 3 3-3'/%3E%3C/svg%3E") right 4px center / 12px no-repeat;
+  border: 0;
+  border-radius: 4px;
+  -webkit-app-region: no-drag;    /* the title bar itself moves the window */
+  &:hover { background-color: #ffffff26; }
+  &:focus-visible { outline: 2px solid #fff; }
+}
+.msn-settings {
+  position-anchor: --msn-title;
+  inset: auto;
+  top: calc(anchor(bottom) + 8px);
+  left: anchor(left);
+  width: 336px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #f7f7ff 40%, var(--msn-sky) 100%);
+  border: 1px solid #0042ce;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 4px 16px #0006;
+  font: 12px/16px Tahoma, Verdana, sans-serif;
+  header { display: flex; align-items: center; height: 32px; padding-inline: 8px 4px; background: var(--msn-title); }
+  h2 { margin: 0; color: #fff; font: 700 13px/32px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px 1px #0a2a6b; }
+  h3 { margin: 0; color: #012e8b; font: 700 12px/16px Tahoma, Verdana, sans-serif; }
+  form { margin: 8px; padding: 8px 16px 16px; background: #fff; border: 1px solid var(--msn-frame); border-radius: 8px; }
+  fieldset { margin: 8px 0 0; padding: 0; border: 0; }
+  legend { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 0; border: 0; color: var(--msn-navy); font: inherit; font-weight: 700; }
+  legend::after { content: ""; flex: 1; border-block-start: 1px solid var(--msn-line); }
+  label { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0; padding-inline-start: 16px; color: #000; font: inherit; cursor: pointer; }
+  input {
+    flex: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    background: linear-gradient(135deg, #dcdcd7, #fff);
+    border: 1px solid var(--msn-frame);
+    border-radius: 0;
+    cursor: pointer;
+    &:hover { border-color: var(--msn-navy); }
+    &:checked { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M2 5l2.5 2.5L9 3' fill='none' stroke='%2321a121' stroke-width='2'/%3E%3C/svg%3E") center / 11px no-repeat, linear-gradient(135deg, #dcdcd7, #fff); }
+    &:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+  }
+  .msn-close { width: 24px; height: 24px; margin-inline-start: auto; background: linear-gradient(135deg, #f0a48c, #dc4c26 45%, #b8330f); border: 1px solid #fff; border-radius: 4px; color: #fff; font: 700 16px/1 Tahoma, sans-serif; }
+  .msn-close:hover { filter: brightness(1.15); }
+  .msn-close:focus-visible { outline: 1px solid #fff; outline-offset: 1px; }
+  .msn-ok { display: block; width: 80px; height: 24px; margin: 0 8px 8px auto; background: var(--msn-glass); border: 1px solid var(--msn-frame); border-radius: 4px; color: var(--msn-navy); font: inherit; font-weight: 700; }
+  .msn-ok:hover { filter: brightness(1.05); border-color: var(--msn-navy); }
+  .msn-ok:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+}

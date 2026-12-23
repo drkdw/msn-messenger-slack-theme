@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d3e2f8"/><stop offset="1" stop-color="#86ade4"/></linearGradient>
+    <radialGradient id="green" cx=".28" cy=".28" r=".86"><stop offset="0" stop-color="#c4f3c6"/><stop offset=".4" stop-color="#6cc498"/><stop offset=".72" stop-color="#2f8580"/><stop offset="1" stop-color="#1746a8"/></radialGradient>
+    <radialGradient id="cream" cx=".28" cy=".28" r=".86"><stop offset="0" stop-color="#fffef2"/><stop offset=".45" stop-color="#e9e6bd"/><stop offset=".72" stop-color="#9fb3b8"/><stop offset="1" stop-color="#2f6fd0"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+    <!-- One buddy, used twice -->
+    <g id="buddy"><path d="M196 780c0-184 92-300 244-300s244 116 244 300c0 44-108 66-244 66s-244-22-244-66z"/><circle cx="440" cy="332" r="146"/></g>
+    <!-- One big and one small wing, both start at the middle of the butterfly -->
+    <path id="big" d="M0 0C-6-120 66-226 164-226c74 0 96 74 62 134C190-28 96 0 0 0z"/>
+    <path id="small" d="M0 0c76-4 150 26 158 82 6 48-40 84-88 70C22 138 0 76 0 0z"/>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <ellipse cx="540" cy="822" rx="330" ry="30" fill="#0a2a6b" opacity=".22"/>
+    <!-- A cream buddy behind a green one, both with a blue shade on the right -->
+    <g transform="translate(46 176) scale(.74)" fill="url(#cream)" stroke="#56688a" stroke-width="12"><use href="#buddy"/></g>
+    <g transform="translate(236 60) scale(.9)" stroke="#0c4a3c" stroke-width="11">
+      <use href="#buddy" fill="none" stroke="#fff" stroke-width="40"/>
+      <use href="#buddy" fill="url(#green)"/>
+      <ellipse cx="412" cy="262" rx="88" ry="54" fill="url(#gloss)" stroke="none"/>
+      <path d="M274 672c14-88 64-144 142-148 58 0 92 24 112 58-90-16-184 10-254 90z" fill="url(#gloss)" stroke="none"/>
+    </g>
+    <ellipse cx="354" cy="374" rx="60" ry="36" fill="url(#gloss)"/>
+  </g>
+  <!-- The butterfly: four wings in four bright colors, a nod to Slack, not its logo -->
+  <g transform="translate(346 728) rotate(-10) scale(.72)" stroke="#fff" stroke-width="24" stroke-linejoin="round">
+    <use href="#small" transform="scale(-1 1)" fill="#2eb67d"/>
+    <use href="#small" fill="#ecb22e"/>
+    <use href="#big" transform="scale(-1 1)" fill="#36c5f0"/>
+    <use href="#big" fill="#e01e5a"/>
+  </g>
+</svg>
