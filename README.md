@@ -22,15 +22,14 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
 You need a Mac with Slack in your Applications folder, from [slack.com](https://slack.com/downloads/mac). Tested on macOS 27 with Slack 4.53. Slack from the App Store is untested.
 
 1. Open **Terminal** (press Cmd+Space, type "Terminal" and press Enter).
-2. Paste this line and press Enter. It downloads this project and runs [`install.sh`](install.sh), which you can read first.
+2. Paste this line and press Enter. It downloads this project and runs [`install.sh`](install.sh), which you can read first. If Slack is open, it closes and comes back as MSN Slack.
 
    ```bash
    curl -fsSL https://github.com/drkdw/msn-messenger-slack-theme/archive/refs/heads/main.tar.gz | tar xz -C "$TMPDIR" && sh "$TMPDIR/msn-messenger-slack-theme-main/install.sh"
    ```
 
-3. Press Cmd+Space, type "MSN Slack" and press Enter. Not found yet? It is in the `Applications` folder inside your home folder.
-4. Sign in once, in your web browser. MSN Slack keeps its own login, separate from your regular Slack.
-5. If Slack is pinned in your Dock, drag it out: that icon opens Slack without the theme when Slack is closed.
+3. Sign in once, in your web browser. MSN Slack keeps its own login, separate from your regular Slack.
+4. If Slack is pinned in your Dock, drag it out: that icon opens Slack without the theme when Slack is closed. To open MSN Slack later, press Cmd+Space, type "MSN Slack" and press Enter. Not found yet? It is in the `Applications` folder inside your home folder.
 
 Prefer not to paste that line? On this page choose **Code**, **Download ZIP** and unzip it. Type `sh` and a space in Terminal, drag `install.sh` into the Terminal window and press Enter.
 
@@ -42,7 +41,7 @@ Prefer not to paste that line? On this page choose **Code**, **Download ZIP** an
 
 ## Questions
 
-- **How do I update?** Quit MSN Slack, run the install line again and open MSN Slack. You stay signed in.
+- **How do I update?** Run the install line again. MSN Slack closes and opens again by itself, and you stay signed in.
 - **Can I use my own sounds?** Yes. Download this project (**Code**, **Download ZIP**), put `nudge.mp3` or `message.mp3` in the `sounds` folder and run `sh install.sh` in that folder. Your files replace the sounds that come with it. An update with the install line brings the sounds of this project back.
 - **How do I use regular Slack for a while?** Quit MSN Slack and open Slack. Opening MSN Slack later quits regular Slack again.
 - **Why do I see two icons in the Dock?** MSN Slack is pinned there. Drag it out: it only starts Slack, which has its own place in the Dock.

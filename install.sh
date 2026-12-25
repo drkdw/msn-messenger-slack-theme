@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds "MSN Slack.app" on this Mac. Everything it needs is copied into the app, this folder can go afterwards.
 # Also gives Slack.app the same icon, because Slack itself is what you see in the Dock, and opens MSN Slack when you
-# log in to your Mac.
+# log in to your Mac. Quits Slack along the way and opens MSN Slack at the end, so icon and theme show up together.
 # Usage: sh install.sh
 #        sh install.sh --uninstall   undoes all of that and removes the app, its own Slack profile (with that login) and
 #                                    its log files; your regular Slack login stays as is
@@ -10,6 +10,12 @@ cd "$(dirname "$0")"
 APP="${HOME:?}/Applications/MSN Slack.app"
 SLACK_APP=/Applications/Slack.app
 fail() { echo "$1" >&2; exit 1; }
+# quit_slack <pgrep options>   quits the Slack that matches and waits until it is closed, fails after 10 seconds
+quit_slack() {
+  pkill -TERM "$@" || true
+  for _ in $(seq 40); do pgrep "$@" >/dev/null || return 0; sleep 0.25; done
+  return 1
+}
 # set_slack_icon <icon file>   gives Slack.app that icon, the same as pasting it in Finder's Get Info window
 # set_slack_icon               brings back Slack's own icon
 # macOS still accepts the app as signed by Slack. Fails when macOS does not let Terminal change other apps.
@@ -34,10 +40,7 @@ JXA
 if [ "${1:-}" = --uninstall ]; then
   PROFILE="$HOME/Library/Application Support/MSN Slack"
   # Only quits the themed Slack, recognised by its own profile folder.
-  THEMED_SLACK="Slack.app/Contents/.*--user-data-dir=$PROFILE"
-  pkill -TERM -f "$THEMED_SLACK" || true
-  for _ in $(seq 40); do pgrep -f "$THEMED_SLACK" >/dev/null || break; sleep 0.25; done
-  ! pgrep -f "$THEMED_SLACK" >/dev/null || fail "Slack did not quit. Quit it yourself and try again."
+  quit_slack -f "Slack.app/Contents/.*--user-data-dir=$PROFILE" || fail "Slack did not quit. Quit it yourself and try again."
 
   if [ -d "$SLACK_APP" ]; then
     set_slack_icon || echo "Could not bring back Slack's own icon. In Finder: select Slack, press Cmd+I, click the small icon at the top left and press Backspace."
@@ -67,6 +70,10 @@ plutil -remove CFBundleIconName "$NEW_APP/Contents/Info.plist" 2>/dev/null || tr
 plutil -replace LSUIElement -bool true "$NEW_APP/Contents/Info.plist"
 codesign --force -s - "$NEW_APP" 2>/dev/null || fail "Could not sign the MSN Slack app. Nothing was changed."
 
+# Only now, so a failed build leaves Slack open. Regular or themed: an open MSN Slack would keep running the old version.
+echo "Slack closes now and comes back as MSN Slack."
+quit_slack -x Slack || fail "Slack did not quit. Quit it yourself and try again. Nothing was changed."
+
 # Put the finished app in place, replacing an older version.
 mkdir -p "$HOME/Applications"
 rm -rf "$APP"
@@ -85,4 +92,5 @@ APPLESCRIPT
   echo "Note: MSN Slack will not open by itself when you log in. Add it in System Settings > General > Login Items."
 
 echo "Done: $APP"
-echo "Open MSN Slack and sign in once. Is Slack pinned in your Dock? Drag it out: that icon opens Slack without the theme."
+open "$APP" || echo "Note: MSN Slack did not open by itself. Open it from the Applications folder inside your home folder."
+echo "First time? Sign in once in MSN Slack. Is Slack pinned in your Dock? Drag it out: that icon opens Slack without the theme."
