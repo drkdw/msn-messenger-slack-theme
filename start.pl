@@ -49,9 +49,10 @@ if (!$check_only) {
     exit 0;
   }
   truncate STDERR, 0 if -f STDERR;    # start with an empty log, but not when a second click ends above
-  system('pkill -TERM -x Slack');
+  # $< is your user ID: leave the Slack of someone else who is logged in on this Mac alone.
+  system("pkill -TERM -U $< -x Slack");
   my $tries = 40;
-  while (system('pgrep -x Slack >/dev/null') == 0) { fail('Slack did not quit. Quit Slack yourself and try again.') unless $tries--; sleep 0.25 }
+  while (system("pgrep -U $< -x Slack >/dev/null") == 0) { fail('Slack did not quit. Quit Slack yourself and try again.') unless $tries--; sleep 0.25 }
 }
 
 # ---- Start Slack with the private pipe ----

@@ -11,9 +11,10 @@ APP="${HOME:?}/Applications/MSN Slack.app"
 SLACK_APP=/Applications/Slack.app
 fail() { echo "$1" >&2; exit 1; }
 # quit_slack <pgrep options>   quits the Slack that matches and waits until it is closed, fails after 10 seconds
+# Only your own: someone else can be logged in on this Mac with Slack open.
 quit_slack() {
-  pkill -TERM "$@" || true
-  for _ in $(seq 40); do pgrep "$@" >/dev/null || return 0; sleep 0.25; done
+  pkill -TERM -U "$(id -u)" "$@" || true
+  for _ in $(seq 40); do pgrep -U "$(id -u)" "$@" >/dev/null || return 0; sleep 0.25; done
   return 1
 }
 # set_slack_icon <icon file>   gives Slack.app that icon, the same as pasting it in Finder's Get Info window
