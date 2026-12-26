@@ -26,7 +26,7 @@
 
   // ---- Window ----
   // As in the Options window of MSN Messenger 7. The button is only a small arrow, msn.css puts it over the title.
-  // data-sound is the sound you hear when you check the box.
+  // Checking a box is silent. The speaker button next to it plays the sound in data-sound, also when the box is off.
   const WINDOW = `
     <button type="button" class="msn-settings-button" title="MSN Slack options" command="toggle-popover" commandfor="msn-settings"></button>
     <section id="msn-settings" class="msn-settings" popover aria-label="MSN Slack options">
@@ -36,8 +36,10 @@
         <fieldset><legend>Alerts</legend>
           <label><input type="checkbox" name="nudgeShake">Shake the window when I receive a nudge</label></fieldset>
         <fieldset><legend>Sounds</legend>
-          <label><input type="checkbox" name="nudgeSound" data-sound="nudge">Play a sound when I receive a nudge</label>
-          <label><input type="checkbox" name="messageSound" data-sound="message">Play a sound when I receive a message</label></fieldset>
+          <div class="msn-sound"><label><input type="checkbox" name="nudgeSound">Play a sound when I receive a nudge</label>
+            <button type="button" class="msn-play" data-sound="nudge" title="Play the nudge sound" aria-label="Play the nudge sound"></button></div>
+          <div class="msn-sound"><label><input type="checkbox" name="messageSound">Play a sound when I receive a message</label>
+            <button type="button" class="msn-play" data-sound="message" title="Play the message sound" aria-label="Play the message sound"></button></div></fieldset>
       </form>
       <button type="button" class="msn-ok" command="hide-popover" commandfor="msn-settings">OK</button>
     </section>`;
@@ -48,8 +50,8 @@
     form.addEventListener('change', ({ target }) => {
       settings[target.name] = target.checked;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-      if (target.checked && target.dataset.sound) window.__msnPlay(target.dataset.sound);
     });
+    form.addEventListener('click', ({ target }) => { if (target.dataset.sound) window.__msnPlay(target.dataset.sound); });
   }
   document.body ? addSettings() : addEventListener('DOMContentLoaded', addSettings, { once: true });
 })();
