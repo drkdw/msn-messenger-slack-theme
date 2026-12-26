@@ -18,6 +18,7 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
 - The MSN shortcuts you still know by heart: `(Y)` becomes 👍, `(B)` becomes 🍺 and `:@` becomes 😡. [See all of them](#msn-shortcuts).
 - The original MSN emoticons in place of the Slack emoji, on your own screen only. Others see normal emoji, unless they have MSN Slack too. Turn them off in the Options window.
 - The original MSN emoticons in place of the Slack emoji, on your own screen only. Others see normal emoji, unless they have MSN Slack too. Turn them off in the Options window.
+- The original MSN emoticons in place of the Slack emoji, on your own screen only. Others see normal emoji, unless they have MSN Slack too. Turn them off in the Options window.
 - An Options window like the one from back then: click **MSN Slack** in the title bar. There you choose whether a nudge shakes the window and makes a sound, whether new messages get their own sound instead of Slack's, and whether MSN shortcuts become emoji. The sound for new messages is off until you check it. The speaker button next to a sound lets you hear it first.
 
 ## MSN shortcuts
