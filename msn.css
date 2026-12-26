@@ -313,7 +313,7 @@ body, button, input, textarea, .c-texty_input_unstyled, .ql-editor { font-family
 }
 
 /* The original MSN emoticons, drawn over the emoji of Slack. Only on your own screen: the message itself keeps the normal
-   emoji. emoticons.js turns this on and off. Pictures: Microsoft, taken from github.com/bernzrdo/msn-emoticons.
+   emoji. settings.js turns this on and off. Pictures: Microsoft, taken from github.com/bernzrdo/msn-emoticons.
    Slack names its pictures after the code of the emoji, such as 1f642@2x.png. With a skin tone the name is longer, so those stay as they are.
    In the box where you type, Slack puts the picture in the style of the img, elsewhere in its src.
    scale-down keeps the pictures at their real 19 pixels, stretched they are blurry. max-width

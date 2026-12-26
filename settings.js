@@ -8,6 +8,7 @@
     nudgeSound: true,
     messageSound: false,
     msnShortcuts: true,
+    msnEmoticons: true,
     ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}'),
   };
 
@@ -43,17 +44,22 @@
             <button type="button" class="msn-play" data-sound="message" title="Play the message sound" aria-label="Play the message sound"></button></div></fieldset>
         <h3>Messages</h3>
         <fieldset><legend>Emoticons</legend>
-          <label><input type="checkbox" name="msnShortcuts">Use MSN shortcuts, such as (Y) for 👍</label></fieldset>
+          <label><input type="checkbox" name="msnShortcuts">Use MSN shortcuts, such as (Y) for 👍</label>
+          <label><input type="checkbox" name="msnEmoticons">Show emoji as MSN emoticons</label></fieldset>
       </form>
       <button type="button" class="msn-ok" command="hide-popover" commandfor="msn-settings">OK</button>
     </section>`;
+  // The pictures are at the end of msn.css.
+  const showEmoticons = () => document.documentElement.classList.toggle('msn-emoticons', settings.msnEmoticons);
   function addSettings() {
+    showEmoticons();
     document.body.insertAdjacentHTML('beforeend', WINDOW);
     const form = document.querySelector('.msn-settings form');
     for (const box of form.elements) if (box.name) box.checked = settings[box.name];
     form.addEventListener('change', ({ target }) => {
       settings[target.name] = target.checked;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      showEmoticons();
     });
     form.addEventListener('click', ({ target }) => { if (target.dataset.sound) window.__msnPlay(target.dataset.sound); });
     // A popover closes with Escape by itself, but Slack blocks that key.

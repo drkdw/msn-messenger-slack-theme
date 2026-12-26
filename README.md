@@ -44,8 +44,8 @@ Type a shortcut, then a space or Enter. Capitals or not, both work. You see the 
 | <img src="https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/lightning.png" alt="🌩️"> | `(LI)` | <img src="https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/party-smile.png" alt="🥳"> | `<:o)` | <img src="https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/eye-rolling-smile.png" alt="🙄"> | `8-)` | <img src="https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/sleepy-smile.png" alt="🥱"> | `\|-)` |
 | <img src="https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bunny.png" alt="🐰"> | `('.')` |  |  |  |  |  |  |
 
-- Meant the letters? Cmd+Z brings them back, Backspace only removes the emoji. Or turn the shortcuts off: click **MSN Slack** in the title bar.
-- Inside a word, as in `option(s)`, and in code nothing changes. A list that starts with `(a)` stays a list too.
+- Meant the letters? Press Backspace right after it and they come back. Or turn the shortcuts off: click **MSN Slack** in the title bar.
+- Inside a word, as in `option(s)`, and in code nothing changes.
 
 ## Install
 
@@ -115,7 +115,6 @@ All colors and buddies are in `msn.css`. To see your changes right away, quit MS
 | `messages.js` | The nudge (button, shaking and sound) and the sound for new messages |
 | `shortcuts.js` | The MSN shortcuts and the emoji they become |
 | `settings.js` | The Options window, and the player for the sounds |
-| `emoticons.js` | The option to show emoji as MSN emoticons. The pictures are at the end of `msn.css` |
 | `sounds` | The sounds. Your own `nudge.mp3` or `message.mp3` goes here |
 | `icon.svg`, `icon.icns` | The icon: the drawing and the Mac version made from it |
 | `screenshot.png` | The picture at the top of this page |
