@@ -9,10 +9,11 @@
     '(h)': '😎', ':@': '😡', ':-@': '😡', ':$': '😳', ':-$': '😳', ':s': '😕', ':-s': '😕', '(6)': '😈', '(a)': '😇',
     '(l)': '❤️', '(u)': '💔', '(m)': '👥', '(@)': '😺', '(&)': '🐶', '(s)': '🌜', '(*)': '⭐', '(~)': '🎞️', '(8)': '🎵', '(e)': '✉️',
     '(f)': '🌹', '(w)': '🥀', '(o)': '🕑', '(k)': '👄', '(g)': '🎁', '(^)': '🎂', '(p)': '📷', '(i)': '💡', '(c)': '☕', '(t)': '📞',
-    '({)': '🫂', '(})': '🫂', '(b)': '🍺', '(d)': '🍸', '(z)': '👦', '(x)': '👧', '(y)': '👍', '(n)': '👎', ':[': '🦇', ':-[': '🦇',
+    '({)': '🫂', '(})': '🤗', '(b)': '🍺', '(d)': '🍸', '(z)': '👦', '(x)': '👧', '(y)': '👍', '(n)': '👎', ':[': '🦇', ':-[': '🦇',
     '(nnh)': '🐐', '(#)': '☀️', '(r)': '🌈', ':-#': '🤐', '8o|': '😬', '8-|': '🤓', '^o)': '🤨', '+o(': '🤢', '(sn)': '🐌', '(tu)': '🐢',
     '(pl)': '🍽️', '(||)': '🥣', '(pi)': '🍕', '(so)': '⚽', '(au)': '🚗', '(ap)': '✈️', '(um)': '☂️', '(ip)': '🏝️', '(co)': '🖥️',
-    '(mp)': '📱', '(bah)': '🐑', ':^)': '😕', '*-)': '🤔', '(li)': '🌩️', '<:o)': '🥳', '8-)': '🙄', '|-)': '🥱', "('.')": '🐰',
+    '(mp)': '📱', '(bah)': '🐑', ':^)': '🤷', ':-*': '🤫', '*-)': '🤔', '(li)': '🌩️',
+    '(st)': '⛈️', '(mo)': '🪙', '<:o)': '🥳', '8-)': '🙄', '|-)': '🥱', "('.')": '🐰',
   };
   let last = '';    // what the previous key did: 'emoji' or 'undone'
   addEventListener('pointerdown', () => { last = ''; }, { capture: true });
@@ -40,7 +41,11 @@
     const selection = getSelection(), { anchorNode: node, anchorOffset: end } = selection;
     if (!selection.isCollapsed || node?.nodeType !== Node.TEXT_NODE || node.parentElement.closest('code, pre, .ql-code-block')) return;
     const line = node.data.slice(0, end);
-    if (line.split('`').length % 2 === 0) return;    // in code that is not closed yet
+    // In code that is not closed yet: a ` on this line, or a ``` on a line before.
+    const textBefore = document.createRange();
+    textBefore.setStart(box, 0);
+    textBefore.setEnd(node, end);
+    if (line.split('`').length % 2 === 0 || `${textBefore}`.split('```').length % 2 === 0) return;
     const typed = line.match(/\S+$/)?.[0] ?? '';
     const shortcut = typed.toLowerCase().replace(/[\u2018\u2019]/g, "'");    // Slack makes quotes curly
     if (!Object.hasOwn(SHORTCUTS, shortcut)) return;

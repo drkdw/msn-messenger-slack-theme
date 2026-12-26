@@ -1,7 +1,7 @@
-// The nudge and the sound for new messages.
+// The nudge, the sound for new messages and the line with the time of the last one.
 // A nudge is a normal direct message with the text below. When one comes in, the Slack window shakes and buzzes.
 // In Slack without this theme it is just a message.
-// Runs inside the Slack page. Messages are only compared with that text, nothing is stored or sent elsewhere.
+// Runs inside the Slack page. Messages are only compared with that text. Nothing is stored or sent elsewhere.
 (() => {
   if (location.hostname !== 'app.slack.com' || window.__msnMessages) return;
   window.__msnMessages = true;
@@ -62,6 +62,39 @@
     return Promise.resolve();
   };
 
+  // ---- Last message received ----
+  // As in MSN, under the message box of a direct message. Only looks at who sent the messages on screen and when.
+  // Scrolled up, Slack takes the newest messages off the page: the line then stays as it was.
+  let shownFor = '';
+  function showLastMessage() {
+    if (document.hidden) return;
+    const conversation = location.pathname.match(/\/(D[A-Z0-9]+)/)?.[1] ?? '';
+    const list = document.querySelector('.p-message_pane .c-message_list .c-scrollbar__hider');
+    const atBottom = list && list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+    if (conversation === shownFor && !atBottom) return;
+    shownFor = conversation;
+    const time = conversation && atBottom && lastReceived(list, conversation);
+    const text = time ? `"Last message received ${time}."` : '""';
+    const { style } = document.documentElement;
+    if (style.getPropertyValue('--msn-last-message') !== text) style.setProperty('--msn-last-message', text);
+  }
+  function lastReceived(list, conversation) {
+    // Slack keeps settings per workspace and user, under names such as persist-v1::T123::U123::drafts. Those users are you.
+    const you = Object.keys(localStorage).map(name => name.match(/^persist-v1::\w+::(\w+)::/)?.[1]).filter(Boolean);
+    let sender, last;
+    // Of several messages in a row, only the first one names the sender.
+    for (const message of list.querySelectorAll(`[data-msg-ts][data-msg-channel-id="${conversation}"]`)) {
+      sender = message.querySelector('[data-message-sender]')?.dataset.messageSender ?? sender;
+      if (you.length && sender && !you.includes(sender)) last = new Date(message.dataset.msgTs * 1000);
+    }
+    if (!last) return;
+    const hourCycle = /[ap]m/i.test(list.querySelector('.c-timestamp__label')?.textContent) ? 'h12' : 'h23';    // as set in Slack
+    const time = last.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit', hourCycle });
+    const today = last.toDateString() === new Date().toDateString();
+    return today ? `at ${time}` : `on ${last.toLocaleDateString('en', { month: 'long', day: 'numeric' })} at ${time}`;
+  }
+  setInterval(showLastMessage, 1000);
+
   // ---- Send ----
   // The button sits outside Slack's own message box, msn.css puts it with the formatting buttons.
   function addButton() {
@@ -74,6 +107,9 @@
       if (!box || send?.ariaDisabled === 'false') return;
       button.disabled = true;
       setTimeout(() => { button.disabled = false; }, PAUSE);
+      // In a narrow window Slack moves its buttons while there is text in the box. Ours stays where it is.
+      button.style.left = getComputedStyle(button).left;
+      setTimeout(() => { button.style.left = ''; }, 1000);
       box.focus();
       document.execCommand('insertText', false, `${NUDGE} 🔔`);
       // Slack needs a moment to switch its Send button on.
