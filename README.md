@@ -14,10 +14,11 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
   - green with a stop sign: online, but do not disturb
   - red: away or offline (Slack does not tell those two apart)
 - Two buddies for a public channel. A private channel keeps its lock.
+- A buddy with a speech balloon when someone is typing.
 - The nudge: a button in direct messages, next to the formatting buttons. It sends "just sent you a nudge!" and when the other person has MSN Slack too, their Slack window shakes and buzzes. Yours does as well. In regular Slack it is just a message. One nudge per 10 seconds, and none while you are on do not disturb in Slack.
 - The MSN shortcuts you still know by heart: `(Y)` becomes 👍, `(B)` becomes 🍺 and `:@` becomes 😡. [See all of them](#msn-shortcuts).
-- The original MSN emoticons in place of the Slack emoji, on your own screen only. Others see normal emoji, unless they have MSN Slack too. Turn them off in the Options window.
-- An Options window like the one from back then: click **MSN Slack** in the title bar. There you choose whether a nudge shakes the window and makes a sound, whether new messages get their own sound instead of Slack's, and whether MSN shortcuts become emoji. The sound for new messages is off until you check it. The speaker button next to a sound lets you hear it first.
+- The original MSN emoticons in place of the Slack emoji, on your own screen only. Others see normal emoji, unless they have MSN Slack too.
+- An Options window like the one from back then: click **MSN Slack** in the title bar. There you turn the shaking, the sounds, the emoticons and the shortcuts on or off. The sound for new messages replaces Slack's own and is off until you check it. The speaker button next to a sound lets you hear it first.
 
 ## MSN shortcuts
 
@@ -45,7 +46,7 @@ Type a shortcut, then a space or Enter. Capitals or not, both work. You see the 
 | <img src="https://raw.githubusercontent.com/bernzrdo/msn-emoticons/4f987790de5e222c8219d9f35ce5a63520b95e80/original/bunny.png" alt="🐰"> | `('.')` |  |  |  |  |  |  |
 
 - Meant the letters? Press Backspace right after it and they come back. Or turn the shortcuts off: click **MSN Slack** in the title bar.
-- Inside a word, as in `option(s)`, and in code nothing changes.
+- Inside a word, as in `option(s)`, in code and in the search box nothing changes.
 
 ## Install
 
