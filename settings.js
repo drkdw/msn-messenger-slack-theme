@@ -43,7 +43,7 @@
             <button type="button" class="msn-play" data-sound="message" title="Play the message sound" aria-label="Play the message sound"></button></div></fieldset>
         <h3>Messages</h3>
         <fieldset><legend>Emoticons</legend>
-          <label><input type="checkbox" name="msnShortcuts">Turn MSN shortcuts such as (Y) into emoji</label></fieldset>
+          <label><input type="checkbox" name="msnShortcuts">Use MSN shortcuts, such as (Y) for 👍</label></fieldset>
       </form>
       <button type="button" class="msn-ok" command="hide-popover" commandfor="msn-settings">OK</button>
     </section>`;
@@ -56,6 +56,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     });
     form.addEventListener('click', ({ target }) => { if (target.dataset.sound) window.__msnPlay(target.dataset.sound); });
+    // A popover closes with Escape by itself, but Slack blocks that key.
+    addEventListener('keydown', ({ key }) => { if (key === 'Escape') document.querySelector('.msn-settings').hidePopover(); }, { capture: true });
   }
   document.body ? addSettings() : addEventListener('DOMContentLoaded', addSettings, { once: true });
 })();
