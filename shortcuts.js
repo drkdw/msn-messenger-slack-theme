@@ -24,8 +24,10 @@
     if (/^(Meta|Shift|Alt|Control|CapsLock)$/.test(key)) return;
     const before = last;
     last = metaKey && key === 'z' ? 'undone' : '';
-    const history = target.closest?.('.ql-container')?.__quill?.history;    // of Slack's text editor
-    if (isComposing || metaKey || ctrlKey || altKey) return;
+    // Slack's text editor, in messages, threads and edits. The search box has one too, but there you mean the letters.
+    const box = target.closest?.('.ql-container:not([data-qa*="search"])');
+    if (!box || isComposing || ctrlKey || altKey || (metaKey && key !== 'Enter')) return;    // Cmd+Enter can also send
+    const history = box.__quill?.history;
     // Backspace right after the emoji, or Cmd+Z: you meant the letters. They come back and stay letters.
     if (key === 'Backspace' && before === 'emoji' && history) {
       event.preventDefault();
@@ -36,8 +38,10 @@
     }
     if ((key !== ' ' && key !== 'Enter') || before === 'undone' || !window.__msnSettings.msnShortcuts) return;
     const selection = getSelection(), { anchorNode: node, anchorOffset: end } = selection;
-    if (!target.closest?.('.ql-editor') || !selection.isCollapsed || node?.nodeType !== Node.TEXT_NODE || node.parentElement.closest('code, pre, .ql-code-block')) return;
-    const typed = node.data.slice(0, end).match(/\S+$/)?.[0] ?? '';
+    if (!selection.isCollapsed || node?.nodeType !== Node.TEXT_NODE || node.parentElement.closest('code, pre, .ql-code-block')) return;
+    const line = node.data.slice(0, end);
+    if (line.split('`').length % 2 === 0) return;    // in code that is not closed yet
+    const typed = line.match(/\S+$/)?.[0] ?? '';
     const shortcut = typed.toLowerCase().replace(/[\u2018\u2019]/g, "'");    // Slack makes quotes curly
     if (!Object.hasOwn(SHORTCUTS, shortcut)) return;
     history?.cutoff();    // so that undo only takes back the emoji
@@ -47,6 +51,6 @@
     // Slack draws the emoji after about 15 ms, so Enter comes a moment later.
     event.preventDefault();
     event.stopImmediatePropagation();
-    setTimeout(() => target.dispatchEvent(new KeyboardEvent('keydown', { key, code: key, keyCode: 13, shiftKey, bubbles: true, cancelable: true })), 50);
+    setTimeout(() => target.dispatchEvent(new KeyboardEvent('keydown', { key, code: key, keyCode: 13, shiftKey, metaKey, bubbles: true, cancelable: true })), 50);
   }, { capture: true });
 })();

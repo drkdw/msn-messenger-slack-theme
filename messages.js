@@ -10,7 +10,7 @@
   let lastShake = -PAUSE;
   let slackSilentUntil = 0;
 
-  const doNotDisturb = () => document.querySelector('[data-qa-channel-sidebar-is-you="true"] [data-qa-presence-dnd="true"]');
+  const doNotDisturb = () => document.querySelector('[data-qa-presence-self="true"][data-qa-presence-dnd="true"]');
 
   // ---- Receive ----
   // Slack gets new messages over a WebSocket. Listening there also catches a nudge in a conversation that is not open.
@@ -68,15 +68,16 @@
     const button = Object.assign(document.createElement('button'), { type: 'button', className: 'msn-nudge', title: 'Send a nudge' });
     const showInDirectMessages = () => { button.hidden = !/\/D[A-Z0-9]+/.test(location.pathname); };
     button.addEventListener('click', () => {
-      // Only with an empty box, otherwise your unsent text would go along.
+      // Only with an empty box, otherwise your unsent text or picture would go along.
       const box = document.querySelector('.p-message_pane_input .ql-editor.ql-blank');
-      if (!box) return;
+      const send = document.querySelector('.p-message_pane_input [data-qa="texty_send_button"]');
+      if (!box || send?.ariaDisabled === 'false') return;
       button.disabled = true;
       setTimeout(() => { button.disabled = false; }, PAUSE);
       box.focus();
       document.execCommand('insertText', false, `${NUDGE} 🔔`);
       // Slack needs a moment to switch its Send button on.
-      setTimeout(() => document.querySelector('.p-message_pane_input [data-qa="texty_send_button"]')?.click(), 200);
+      setTimeout(() => send?.click(), 200);
     });
     navigation.addEventListener('currententrychange', showInDirectMessages);
     showInDirectMessages();

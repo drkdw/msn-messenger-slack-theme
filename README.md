@@ -55,7 +55,7 @@ You need a Mac with Slack in your Applications folder, from [slack.com](https://
 2. Paste this line and press Enter. It downloads this project and runs [`install.sh`](install.sh), which you can read first. If Slack is open, it closes and comes back as MSN Slack.
 
    ```bash
-   curl -fsSL https://github.com/drkdw/msn-messenger-slack-theme/archive/refs/heads/main.tar.gz | tar xz -C "$TMPDIR" && sh "$TMPDIR/msn-messenger-slack-theme-main/install.sh"
+   (cd "$(mktemp -d)" && curl -fsSL https://github.com/drkdw/msn-messenger-slack-theme/archive/refs/heads/main.tar.gz | tar xz --strip-components 1 && sh install.sh)
    ```
 
 3. Sign in once, in your web browser. MSN Slack keeps its own login, separate from your regular Slack.
@@ -96,7 +96,7 @@ Prefer not to paste that line? On this page choose **Code**, **Download ZIP** an
 2. Open Terminal, paste this line and press Enter:
 
    ```bash
-   curl -fsSL https://github.com/drkdw/msn-messenger-slack-theme/archive/refs/heads/main.tar.gz | tar xz -C "$TMPDIR" && sh "$TMPDIR/msn-messenger-slack-theme-main/install.sh" --uninstall
+   (cd "$(mktemp -d)" && curl -fsSL https://github.com/drkdw/msn-messenger-slack-theme/archive/refs/heads/main.tar.gz | tar xz --strip-components 1 && sh install.sh --uninstall)
    ```
 
 3. Open Slack as usual. Your regular login is still there.
@@ -111,7 +111,7 @@ All colors and buddies are in `msn.css`. To see your changes right away, quit MS
 |---|---|
 | `install.sh` | Builds and installs the MSN Slack app, or removes it with `--uninstall` |
 | `start.pl` | The launcher inside that app: starts Slack and adds the theme, the scripts and the sounds. `perl start.pl --check` tests whether the theme loads |
-| `msn.css` | The theme: colors, buddies and window parts |
+| `msn.css` | The theme: colors, buddies, window parts and the MSN emoticons |
 | `messages.js` | The nudge (button, shaking and sound) and the sound for new messages |
 | `shortcuts.js` | The MSN shortcuts and the emoji they become |
 | `settings.js` | The Options window, and the player for the sounds |

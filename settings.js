@@ -61,6 +61,13 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
       showEmoticons();
     });
+    // Slack can have more than one window: a choice in one also counts in the others.
+    addEventListener('storage', ({ key, newValue }) => {
+      if (key !== STORAGE_KEY || !newValue) return;
+      Object.assign(settings, JSON.parse(newValue));
+      for (const box of form.elements) if (box.name) box.checked = settings[box.name];
+      showEmoticons();
+    });
     form.addEventListener('click', ({ target }) => { if (target.dataset.sound) window.__msnPlay(target.dataset.sound); });
     // A popover closes with Escape by itself, but Slack blocks that key.
     addEventListener('keydown', ({ key }) => { if (key === 'Escape') document.querySelector('.msn-settings').hidePopover(); }, { capture: true });
