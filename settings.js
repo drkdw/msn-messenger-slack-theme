@@ -44,8 +44,8 @@
             <button type="button" class="msn-play" data-sound="message" title="Play the message sound" aria-label="Play the message sound"></button></div></fieldset>
         <h3>Messages</h3>
         <fieldset><legend>Emoticons</legend>
-          <label><input type="checkbox" name="msnShortcuts">Use MSN shortcuts, such as (Y) for 👍</label>
-          <label><input type="checkbox" name="msnEmoticons">Show emoji as MSN emoticons</label></fieldset>
+          <label><input type="checkbox" name="msnEmoticons">Show MSN emoticons instead of Slack emoji</label>
+          <label><input type="checkbox" name="msnShortcuts">Turn MSN shortcuts like (Y) into emoji</label></fieldset>
       </form>
       <button type="button" class="msn-ok" command="hide-popover" commandfor="msn-settings">OK</button>
     </section>`;
