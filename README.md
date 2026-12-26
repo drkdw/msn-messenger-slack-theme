@@ -15,8 +15,36 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
   - red: away or offline (Slack does not tell those two apart)
 - Two buddies for a public channel. A private channel keeps its lock.
 - The nudge: a button in direct messages, next to the formatting buttons. It sends "just sent you a nudge!" and when the other person has MSN Slack too, their Slack window shakes and buzzes. Yours does as well. In regular Slack it is just a message. One nudge per 10 seconds, and none while you are on do not disturb in Slack.
-- The MSN shortcuts that Slack does not know, such as `(Y)`, `(H)`, `(B)` and `:@`: type one, then a space or Enter, and it becomes an emoji. Everyone sees it, also in regular Slack. Meant the letters? Press Cmd+Z, or turn the shortcuts off in the Options window.
-- An Options window like the one from back then: click **MSN Slack** in the title bar. There you choose whether a nudge shakes the window and makes a sound, and whether new messages get their own sound instead of Slack's. That last one is off until you check it. The speaker button next to a sound lets you hear it first.
+- The MSN shortcuts you still know by heart: `(Y)` becomes 👍, `(B)` becomes 🍺 and `:@` becomes 😡. [See all of them](#msn-shortcuts).
+- An Options window like the one from back then: click **MSN Slack** in the title bar. There you choose whether a nudge shakes the window and makes a sound, whether new messages get their own sound instead of Slack's, and whether MSN shortcuts become emoji. The sound for new messages is off until you check it. The speaker button next to a sound lets you hear it first.
+
+## MSN shortcuts
+
+Type a shortcut, then a space or Enter. Capitals or not, both work. They become normal Slack emoji, so everyone sees them, also in regular Slack.
+
+| Emoji | Type | Emoji | Type | Emoji | Type | Emoji | Type |
+|:---:|---|:---:|---|:---:|---|:---:|---|
+| 🙂 | `:)` | 😄 | `:D` | 😉 | `;)` | 😛 | `:P` |
+| 😮 | `:O` | 😞 | `:(` | 😢 | `:'(` | 😐 | `:\|` |
+| ❤️ | `<3` `(L)` | 💔 | `</3` `(U)` | 😎 | `(H)` | 😡 | `:@` `:-@` |
+| 😳 | `:$` `:-$` | 😕 | `:S` `:-S` `:^)` | 😈 | `(6)` | 😇 | `(A)` |
+| 👥 | `(M)` | 😺 | `(@)` | 🐶 | `(&)` | 🌜 | `(S)` |
+| ⭐ | `(*)` | 🎞️ | `(~)` | 🎵 | `(8)` | ✉️ | `(E)` |
+| 🌹 | `(F)` | 🥀 | `(W)` | 🕑 | `(O)` | 👄 | `(K)` |
+| 🎁 | `(G)` | 🎂 | `(^)` | 📷 | `(P)` | 💡 | `(I)` |
+| ☕ | `(C)` | 📞 | `(T)` | 🫂 | `({)` `(})` | 🍺 | `(B)` |
+| 🍸 | `(D)` | 👦 | `(Z)` | 👧 | `(X)` | 👍 | `(Y)` |
+| 👎 | `(N)` | 🦇 | `:[` `:-[` | 🐐 | `(NNH)` | ☀️ | `(#)` |
+| 🌈 | `(R)` | 🤐 | `:-#` | 😬 | `8o\|` | 🤓 | `8-\|` |
+| 🤨 | `^o)` | 🤢 | `+o(` | 🐌 | `(SN)` | 🐢 | `(TU)` |
+| 🍽️ | `(PL)` | 🥣 | `(\|\|)` | 🍕 | `(PI)` | ⚽ | `(SO)` |
+| 🚗 | `(AU)` | ✈️ | `(AP)` | ☂️ | `(UM)` | 🏝️ | `(IP)` |
+| 🖥️ | `(CO)` | 📱 | `(MP)` | 🐑 | `(BAH)` | 🤔 | `*-)` |
+| 🌩️ | `(LI)` | 🥳 | `<:o)` | 🙄 | `8-)` | 🥱 | `\|-)` |
+| 🐰 | `('.')` |  |  |  |  |  |  |
+
+- Meant the letters? Press Cmd+Z right after it. Or turn the shortcuts off: click **MSN Slack** in the title bar.
+- Inside a word, as in `option(s)`, and in code nothing changes. A list that starts with `(a)` stays a list too.
 
 ## Install
 
