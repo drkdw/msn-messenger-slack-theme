@@ -14,7 +14,7 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
   - green with a stop sign: online, but do not disturb
   - red: away or offline (Slack does not tell those two apart)
 - Two buddies for a public channel. A private channel keeps its lock.
-- The nudge: a button in direct messages, next to the formatting buttons. It sends "just sent you a nudge!" and when the other person has MSN Slack too, their Slack window shakes and buzzes. Yours does as well. In regular Slack it is just a message. One nudge per 10 seconds, and none while you are on do not disturb.
+- The nudge: a button in direct messages, next to the formatting buttons. It sends "just sent you a nudge!" and when the other person has MSN Slack too, their Slack window shakes and buzzes. Yours does as well. In regular Slack it is just a message. One nudge per 10 seconds, and none while you are on do not disturb in Slack.
 - An Options window like the one from back then: click **MSN Slack** in the title bar. There you choose whether a nudge shakes the window and makes a sound, and whether new messages get their own sound instead of Slack's. That last one is off until you check it.
 
 ## Install
@@ -43,6 +43,7 @@ Prefer not to paste that line? On this page choose **Code**, **Download ZIP** an
 
 - **How do I update?** Run the install line again. MSN Slack closes and opens again by itself, and you stay signed in.
 - **Can I use my own sounds?** Yes. Download this project (**Code**, **Download ZIP**), put `nudge.mp3` or `message.mp3` in the `sounds` folder and run `sh install.sh` in that folder. Your files replace the sounds that come with it. An update with the install line brings the sounds of this project back.
+- **Why do I hear a sound while my Mac is on Do Not Disturb?** The sounds and the shaking follow do not disturb in Slack, not Do Not Disturb, Focus or the notification sound setting of your Mac. An app can only read those with far-reaching access to your Mac, which is too much to ask for a sound. Want silence? Pause notifications in Slack, or turn the sounds and the shaking off in the Options window.
 - **How do I use regular Slack for a while?** Quit MSN Slack and open Slack. Opening MSN Slack later quits regular Slack again.
 - **Why do I see two icons in the Dock?** MSN Slack is pinned there. Drag it out: it only starts Slack, which has its own place in the Dock.
 - **Why does Slack have its own icon again?** A Slack update can bring it back. Run the install line again. If that does not help, macOS did not let Terminal change the icon: allow Terminal in **System Settings > Privacy & Security > App Management** and try once more.
