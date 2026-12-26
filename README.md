@@ -14,7 +14,7 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
   - green with a stop sign: online, but do not disturb
   - red: away or offline (Slack does not tell those two apart)
 - Two buddies for a public channel. A private channel keeps its lock.
-- A buddy with a speech balloon when someone is typing. Otherwise "Last message received at 19:10." is there, in direct messages.
+- A buddy with a speech balloon when someone is typing. Otherwise "Last message received at 19:10 on December 26, 2026." is there, in direct messages.
 - The nudge: a button in direct messages, next to the formatting buttons. It sends "just sent you a nudge!" and when the other person has MSN Slack too, their Slack window shakes and buzzes. Yours does as well. In regular Slack it is just a message. One nudge per 10 seconds, and none while you are on do not disturb in Slack.
 - The MSN shortcuts you still know by heart: `(Y)` becomes 👍, `(B)` becomes 🍺 and `:@` becomes 😡. [See all of them](#msn-shortcuts).
 - The original MSN emoticons in place of the Slack emoji, on your own screen only. Others see normal emoji, unless they have MSN Slack too.

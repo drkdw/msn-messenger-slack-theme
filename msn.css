@@ -239,7 +239,7 @@ body:has(.msn-nudge:not([hidden])) .p-message_pane_input .c-wysiwyg_container__t
   vertical-align: -4px;
 }
 
-/* "Last message received at 19:10." in that same place, while nobody is typing. The text comes from messages.js. */
+/* "Last message received at 19:10 on December 26, 2026." in that same place, while nobody is typing. The text comes from messages.js. */
 .p-message_pane_input .p-notification_bar__section--left:empty::before { content: var(--msn-last-message, ""); }
 
 /* Options, made by settings.js: a button over the title with a small arrow, and the window it opens.

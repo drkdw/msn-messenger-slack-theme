@@ -90,8 +90,7 @@
     if (!last) return;
     const hourCycle = /[ap]m/i.test(list.querySelector('.c-timestamp__label')?.textContent) ? 'h12' : 'h23';    // as set in Slack
     const time = last.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit', hourCycle });
-    const today = last.toDateString() === new Date().toDateString();
-    return today ? `at ${time}` : `on ${last.toLocaleDateString('en', { month: 'long', day: 'numeric' })} at ${time}`;
+    return `at ${time} on ${last.toLocaleDateString('en', { dateStyle: 'long' })}`;
   }
   setInterval(showLastMessage, 1000);
 
