@@ -114,12 +114,13 @@ All colors and buddies are in `msn.css`. To see your changes right away, quit MS
 | `messages.js` | The nudge (button, shaking and sound) and the sound for new messages |
 | `shortcuts.js` | The MSN shortcuts and the emoji they become |
 | `settings.js` | The Options window, and the player for the sounds |
+| `emoticons.js` | The option to show emoji as MSN emoticons. The pictures are at the end of `msn.css` |
 | `sounds` | The sounds. Your own `nudge.mp3` or `message.mp3` goes here |
 | `icon.svg`, `icon.icns` | The icon: the drawing and the Mac version made from it |
 | `screenshot.png` | The picture at the top of this page |
 
 ## License and trademarks
 
-Free to use, change and share under the [MIT License](LICENSE), except for the files in `sounds`.
+Free to use, change and share under the [MIT License](LICENSE), except for the files in `sounds` and the MSN emoticons in `msn.css`.
 
-This is a fan project, not affiliated with or endorsed by Slack or Microsoft. All icons were made for this project. The sounds were not: they are not covered by the MIT License and belong to their owners.
+This is a fan project, not affiliated with or endorsed by Slack or Microsoft. The buddies and other icons were made for this project. The sounds and the MSN emoticons were not: they are not covered by the MIT License and belong to their owners. The emoticons are from Microsoft, taken from [bernzrdo/msn-emoticons](https://github.com/bernzrdo/msn-emoticons).
