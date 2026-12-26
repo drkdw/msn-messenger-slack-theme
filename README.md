@@ -4,7 +4,7 @@
 
 Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, buddies and nudges included. It uses the Slack app you already have: a small launcher opens it and puts the theme on top. Slack's own code is not changed, the app only gets another icon.
 
-![Slack on a Mac with the MSN Messenger theme: blue title bar, green and red buddies in the contact list and "says:" after every name. The names, pictures and messages are made up.](screenshot.png)
+![Slack on a Mac with the MSN Messenger theme: blue title bar, green and red buddies in the contact list, "says:" after every name, and MSN emoticons in messages and reactions. The names, pictures and messages are made up.](screenshot.png)
 
 ## What you get
 
