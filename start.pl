@@ -115,8 +115,8 @@ sub read_file {
 }
 sub theme_script {
   my $css = read_file($CSS_FILE, ':encoding(UTF-8)') or return '';
-  # sounds/nudge.mp3 becomes nudge. A wav works too, but an mp3 with the same name wins.
-  my %sounds = map { basename($_, '.wav', '.mp3') => encode_base64(read_file($_, ':raw'), '') } bsd_glob("$RealBin/sounds/*.wav"), bsd_glob("$RealBin/sounds/*.mp3");
+  # sounds/nudge.mp3 becomes nudge.
+  my %sounds = map { basename($_, '.mp3') => encode_base64(read_file($_, ':raw'), '') } bsd_glob("$RealBin/sounds/*.mp3");
   return join ";\n", "($PAGE_SCRIPT)(" . $json->encode($css) . ')', 'window.__msnSoundFiles = ' . $json->encode(\%sounds),
     map { read_file($_, ':encoding(UTF-8)') } bsd_glob("$RealBin/*.js");
 }

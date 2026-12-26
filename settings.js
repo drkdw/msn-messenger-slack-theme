@@ -39,9 +39,9 @@
           <label><input type="checkbox" name="nudgeShake">Shake the window when I receive a nudge</label></fieldset>
         <fieldset><legend>Sounds</legend>
           <div class="msn-sound"><label><input type="checkbox" name="nudgeSound">Play a sound when I receive a nudge</label>
-            <button type="button" class="msn-play" data-sound="nudge" title="Play the nudge sound" aria-label="Play the nudge sound"></button></div>
+            <button type="button" class="msn-play" data-sound="nudge" title="Play the nudge sound"></button></div>
           <div class="msn-sound"><label><input type="checkbox" name="messageSound">Play a sound when I receive a message</label>
-            <button type="button" class="msn-play" data-sound="message" title="Play the message sound" aria-label="Play the message sound"></button></div></fieldset>
+            <button type="button" class="msn-play" data-sound="message" title="Play the message sound"></button></div></fieldset>
         <h3>Messages</h3>
         <fieldset><legend>Emoticons</legend>
           <label><input type="checkbox" name="msnEmoticons">Show MSN emoticons instead of Slack emoji</label>
@@ -49,24 +49,24 @@
       </form>
       <button type="button" class="msn-ok" command="hide-popover" commandfor="msn-settings">OK</button>
     </section>`;
-  // The pictures are at the end of msn.css.
-  const showEmoticons = () => document.documentElement.classList.toggle('msn-emoticons', settings.msnEmoticons);
   function addSettings() {
-    showEmoticons();
     document.body.insertAdjacentHTML('beforeend', WINDOW);
     const form = document.querySelector('.msn-settings form');
-    for (const box of form.elements) if (box.name) box.checked = settings[box.name];
+    const showSettings = () => {
+      for (const box of form.elements) if (box.name) box.checked = settings[box.name];
+      document.documentElement.classList.toggle('msn-emoticons', settings.msnEmoticons);    // the pictures are at the end of msn.css
+    };
+    showSettings();
     form.addEventListener('change', ({ target }) => {
       settings[target.name] = target.checked;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-      showEmoticons();
+      showSettings();
     });
     // Slack can have more than one window: a choice in one also counts in the others.
     addEventListener('storage', ({ key, newValue }) => {
       if (key !== STORAGE_KEY || !newValue) return;
       Object.assign(settings, JSON.parse(newValue));
-      for (const box of form.elements) if (box.name) box.checked = settings[box.name];
-      showEmoticons();
+      showSettings();
     });
     form.addEventListener('click', ({ target }) => { if (target.dataset.sound) window.__msnPlay(target.dataset.sound); });
     // A popover closes with Escape by itself, but Slack blocks that key.
