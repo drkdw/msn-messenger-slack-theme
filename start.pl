@@ -149,7 +149,7 @@ sub finish_check {
 }
 # For --check: the theme and the scripts must be there, and still be there after a reload (new page load = new timeOrigin).
 my $first_load;
-my $THEME_LOADED_AT = q{window.__msnMessages && window.__msnSettings && window.__msnSoundFiles.nudge && document.body && getComputedStyle(document.body).getPropertyValue('--msn-sky').trim() ? performance.timeOrigin : 0};
+my $THEME_LOADED_AT = q{window.__msnMessages && window.__msnSettings && window.__msnShortcuts && window.__msnSoundFiles.nudge && document.body && getComputedStyle(document.body).getPropertyValue('--msn-sky').trim() ? performance.timeOrigin : 0};
 sub check_theme {
   for my $session (keys %sessions) {
     send_command('Runtime.evaluate', { expression => $THEME_LOADED_AT, returnByValue => JSON::PP::true }, $session, sub {

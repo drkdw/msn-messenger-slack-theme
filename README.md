@@ -15,6 +15,7 @@ Makes the Slack desktop app on your Mac look like MSN Messenger 7.5 from 2005, b
   - red: away or offline (Slack does not tell those two apart)
 - Two buddies for a public channel. A private channel keeps its lock.
 - The nudge: a button in direct messages, next to the formatting buttons. It sends "just sent you a nudge!" and when the other person has MSN Slack too, their Slack window shakes and buzzes. Yours does as well. In regular Slack it is just a message. One nudge per 10 seconds, and none while you are on do not disturb in Slack.
+- The MSN shortcuts that Slack does not know, such as `(Y)`, `(H)`, `(B)` and `:@`: type one, then a space or Enter, and it becomes an emoji. Everyone sees it, also in regular Slack. Meant the letters? Press Cmd+Z, or turn the shortcuts off in the Options window.
 - An Options window like the one from back then: click **MSN Slack** in the title bar. There you choose whether a nudge shakes the window and makes a sound, and whether new messages get their own sound instead of Slack's. That last one is off until you check it. The speaker button next to a sound lets you hear it first.
 
 ## Install
@@ -54,6 +55,7 @@ Prefer not to paste that line? On this page choose **Code**, **Download ZIP** an
 ## Privacy
 
 - To notice a nudge, `messages.js` compares each new message with the nudge text, inside Slack on your Mac. It keeps nothing and sends nothing elsewhere. The only message it ever sends is a nudge, when you click the button.
+- When you press space or Enter, `shortcuts.js` checks whether the word before it is an MSN shortcut. It keeps nothing.
 - Your choices are kept in Slack's own storage on your Mac.
 - It talks to Slack over a direct connection inside your Mac (a pipe). It opens no network port, so other computers cannot reach it.
 - Slack blocks that connection for your regular profile, the folder with your login and settings. That is a good protection, so MSN Slack leaves it alone and uses its own profile. This is why you sign in once more.
@@ -82,6 +84,7 @@ All colors and buddies are in `msn.css`. To see your changes right away, quit MS
 | `start.pl` | The launcher inside that app: starts Slack and adds the theme, the scripts and the sounds. `perl start.pl --check` tests whether the theme loads |
 | `msn.css` | The theme: colors, buddies and window parts |
 | `messages.js` | The nudge (button, shaking and sound) and the sound for new messages |
+| `shortcuts.js` | The MSN shortcuts and the emoji they become |
 | `settings.js` | The Options window, and the player for the sounds |
 | `sounds` | The sounds. Your own `nudge.mp3` or `message.mp3` goes here |
 | `icon.svg`, `icon.icns` | The icon: the drawing and the Mac version made from it |

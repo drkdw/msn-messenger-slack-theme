@@ -269,6 +269,7 @@ body, button, input, textarea, .c-texty_input_unstyled, .ql-editor { font-family
   header { display: flex; align-items: center; height: 32px; padding-inline: 8px 4px; background: var(--msn-title); }
   h2 { margin: 0; color: #fff; font: 700 13px/32px "Trebuchet MS", Tahoma, sans-serif; text-shadow: 1px 1px 1px #0a2a6b; }
   h3 { margin: 0; color: #012e8b; font: 700 12px/16px Tahoma, Verdana, sans-serif; }
+  h3:not(:first-child) { margin-top: 16px; }
   form { margin: 8px; padding: 8px 16px 16px; background: #fff; border: 1px solid var(--msn-frame); border-radius: 8px; }
   fieldset { margin: 8px 0 0; padding: 0; border: 0; }
   legend { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 0; border: 0; color: var(--msn-navy); font: inherit; font-weight: 700; }

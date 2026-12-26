@@ -7,6 +7,7 @@
     nudgeShake: true,
     nudgeSound: true,
     messageSound: false,
+    msnShortcuts: true,
     ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}'),
   };
 
@@ -40,6 +41,9 @@
             <button type="button" class="msn-play" data-sound="nudge" title="Play the nudge sound" aria-label="Play the nudge sound"></button></div>
           <div class="msn-sound"><label><input type="checkbox" name="messageSound">Play a sound when I receive a message</label>
             <button type="button" class="msn-play" data-sound="message" title="Play the message sound" aria-label="Play the message sound"></button></div></fieldset>
+        <h3>Messages</h3>
+        <fieldset><legend>Emoticons</legend>
+          <label><input type="checkbox" name="msnShortcuts">Turn MSN shortcuts such as (Y) into emoji</label></fieldset>
       </form>
       <button type="button" class="msn-ok" command="hide-popover" commandfor="msn-settings">OK</button>
     </section>`;
