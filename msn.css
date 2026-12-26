@@ -221,6 +221,18 @@ body, button, input, textarea, .c-texty_input_unstyled, .ql-editor { font-family
   &:disabled, body:has(.p-message_pane_input .ql-editor:not(.ql-blank)) & { opacity: 0.4; pointer-events: none; }
 }
 
+/* "Sofie is typing" under the message box gets a buddy, as in MSN. Slack gives that line no name of its own, so this
+   looks for the bold name it starts with. */
+.p-notification_bar__section--left > div:has(> b:first-child)::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 4px;
+  background: var(--msn-buddy) center / contain no-repeat;
+  vertical-align: -2px;
+}
+
 /* Options, made by settings.js: a button over the title with a small arrow, and the window it opens.
    That window has the layout of the Options window of MSN Messenger 7, in the colors of its conversation window. */
 .msn-settings-button {
